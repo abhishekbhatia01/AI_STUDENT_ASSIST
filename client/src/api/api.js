@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://ai-student-assist-ondo.onrender.com/api",
+  baseURL: "/api",
   withCredentials: true,
 });
 
