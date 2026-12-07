@@ -4,6 +4,8 @@ services:
     container_name: studyzen-server
     ports:
       - "5000:5000"
+    environment:
+      NODE_ENV: production
     env_file:
       - /etc/studyzen/backend.env
     restart: unless-stopped
@@ -13,4 +15,6 @@ services:
     container_name: studyzen-client
     ports:
       - "3000:3000"
+    environment:
+      VITE_API_BASE_URL: /api
     restart: unless-stopped

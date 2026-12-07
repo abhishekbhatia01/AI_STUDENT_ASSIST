@@ -101,6 +101,9 @@ Declared in `client/src/routes/AppRoutes.jsx`:
 | Path             | Component      | Purpose                            |
 | ---------------- | -------------- | ---------------------------------- |
 | `/`              | `Landing`      | Public landing page                |
+| `/features`      | `Features`     | Public features page               |
+| `/about`         | `About`        | Public About page                  |
+| `/faq`           | `FAQ`          | Public FAQ page                    |
 | `/signup`        | `SignUp`       | Create a new account               |
 | `/verify-otp`    | `VerifyOTP`    | Verify email OTP                   |
 | `/login`         | `Login`        | Authenticate a verified user       |
@@ -109,11 +112,11 @@ Declared in `client/src/routes/AppRoutes.jsx`:
 | `/saved-courses` | `SavedCourses` | Search and read saved notes        |
 | `*`              | `Login`        | Fallback route                     |
 
-Important: `ProtectedRoute` exists but the current route file does not wrap dashboard, note generation, or saved courses with it. Treat these routes as intended authenticated routes, but verify this before changing navigation or auth behavior.
+Study workspace routes are grouped under `ProtectedRoute`. On startup, the app checks the existing cookies with `getMeThunk()` before rendering protected pages.
 
 ## 6. Backend API Contract
 
-The backend base URL is `/api`. The frontend Axios instance currently uses `http://localhost:5000/api` and `withCredentials: true`.
+The backend base URL is `/api`, and the Axios instance uses `withCredentials: true`. Local Vite development defaults to `http://localhost:5000/api`; Docker Compose sets `VITE_API_BASE_URL=/api` so production requests use the same-origin Nginx proxy.
 
 ### Authentication
 
@@ -138,20 +141,16 @@ The backend base URL is `/api`. The frontend Axios instance currently uses `http
 
 Login creates two JWTs:
 
-- Access token: signed with `JWT_ACCESS_SECRET`, JWT expiry is 1 hour, cookie max age is 15 minutes.
+- Access token: signed with `JWT_ACCESS_SECRET`, JWT expiry and cookie max age are 15 minutes.
 - Refresh token: signed with `JWT_REFRESH_SECRET`, JWT expiry and cookie max age are 7 days.
 
-Both tokens are stored as `httpOnly` cookies. Cookies use `sameSite: strict`; `secure` becomes true when `NODE_ENV=production`.
+Both tokens are stored as `httpOnly`, host-only cookies with `sameSite: strict` and `path: /api`. `secure` becomes true when `NODE_ENV=production`. Logout clears both cookies using the same path and security options.
 
 The auth middleware reads `req.cookies.accessToken`, verifies it, and sets `req.user` to the decoded payload. The payload contains `id`, `email`, and `role`.
 
-Current limitation to know before making auth changes:
+Redux auth state is in memory only, so `getMeThunk()` checks the cookies at app startup to restore the current user. The Axios response interceptor retries a failed authenticated request once after calling `/api/refresh-token`; that endpoint writes a replacement access-token cookie. A 401 from refresh clears the client auth state, while a network/server failure during startup leaves the session state intact and shows a retry prompt.
 
-- Redux auth state is in memory only and is not persisted.
-- The frontend currently does not dispatch `getMeThunk()` during app startup.
-- There is no Axios response interceptor that calls `/refresh-token` after a 401.
-- The refresh endpoint currently returns a new access token in JSON but does not set a replacement `accessToken` cookie.
-- Therefore a full browser refresh can reset the frontend auth state even though cookies remain, and expired access-token recovery is incomplete.
+Refresh tokens are stateless JWTs and are not stored server-side. Logout removes the browser cookies; a copied refresh token cannot be revoked before its expiry without adding server-side token tracking.
 
 ## 8. Note Generation Pipeline
 
@@ -228,7 +227,7 @@ IMAGEKIT_URL_ENDPOINT=...
 NODE_ENV=development
 ```
 
-Never commit real secrets. The Docker Compose setup expects a server environment file at `/opt/studyzen/server.env` in the deployment environment.
+Never commit real secrets. Docker Compose reads backend settings from `/etc/studyzen/backend.env` and explicitly sets `NODE_ENV=production`; it sets the frontend API base to `/api`. The production Nginx configuration is external to this repository and must route `/api/*` to the backend without stripping the `/api` prefix or suppressing `Cookie`/`Set-Cookie` headers.
 
 ## 12. Local Development
 
@@ -266,10 +265,10 @@ The server currently has no real automated test script; `npm test` is a placehol
 
 `docker-compose.yml` defines:
 
-- `backend`: builds `./server`, exposes `5000`, uses `/opt/studyzen/server.env`
-- `frontend`: builds `./client`, exposes `3000`
+- `backend`: builds `./server`, exposes `5000`, uses `/etc/studyzen/backend.env`, and runs with `NODE_ENV=production`
+- `frontend`: builds `./client`, exposes `3000`, and uses `VITE_API_BASE_URL=/api`
 
-Review Dockerfiles before changing deployment behavior. Do not assume the local Vite port and container port are identical.
+The frontend container runs the Vite dev server on port `3000`; local Vite development keeps the default API at `http://localhost:5000/api`. Review Dockerfiles before changing deployment behavior. Do not assume the local Vite port and container port are identical.
 
 ## 14. Coding Conventions for Future Agents
 
