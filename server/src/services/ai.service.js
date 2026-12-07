@@ -63,7 +63,7 @@ export const generateAiResponse = async (file, prompt, userId) => {
 
 export const generateQuiz = async (notes, difficulty) => {
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: quiz_prompt(notes, difficulty),
     config: {
       responseMimeType: "application/json",

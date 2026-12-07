@@ -12,8 +12,8 @@ export const createUser = async (userData, transaction) => {
   });
 };
 
-export const findUserById = async (id) => {
-  return User.findByPk(id);
+export const findUserById = async (id, transaction) => {
+  return User.findByPk(id, { transaction });
 };
 
 export const findAllUsers = async () => {
@@ -27,6 +27,6 @@ export const deleteUser = async (id) => {
   return User.destroy({ where: { id } });
 };
 
-export const updateUser = async (user, updates) => {
-  return user.update(updates);
+export const updateUser = async (user, updates, transaction) => {
+  return user.update(updates, { transaction });
 };

@@ -6,6 +6,13 @@ export const findPendingByUserId = async (userId) => {
   });
 };
 
+export const findRequestById = async (id, transaction) => {
+  return UnblockRequest.findByPk(id, {
+    transaction,
+    lock: transaction.LOCK.UPDATE,
+  });
+};
+
 export const createRequest = async (requestData) => {
   return UnblockRequest.create(requestData);
 };
@@ -15,4 +22,21 @@ export const findAllRequests = async () => {
     where: { status: "pending" },
     order: [["createdAt", "DESC"]],
   });
+};
+
+export const updateRequest = async (request, updates, transaction) => {
+  return request.update(updates, { transaction });
+};
+
+export const markPendingRequestsReviewedByUserId = async (
+  userId,
+  transaction,
+) => {
+  return UnblockRequest.update(
+    { status: "reviewed" },
+    {
+      where: { userId, status: "pending" },
+      transaction,
+    },
+  );
 };

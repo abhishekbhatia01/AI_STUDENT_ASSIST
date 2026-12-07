@@ -12,5 +12,11 @@ router.get(
   authorizedRole("admin"),
   unblockRequestController.getPendingRequests,
 );
+router.patch(
+  "/admin/unblock-requests/:requestId",
+  authMiddleware,
+  authorizedRole("admin"),
+  unblockRequestController.reviewRequest,
+);
 
 export default router;

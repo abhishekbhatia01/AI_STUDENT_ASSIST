@@ -10,6 +10,7 @@ import Dashboard from "../pages/Dashboard";
 import ProtectedRoute from "../components/ProtectedRoute/ProtectedRoute";
 import GuestRoute from "../components/ProtectedRoute/GuestRoute";
 import AdminUsers from "../pages/AdminUsers";
+import AdminUnblockRequests from "../pages/AdminUnblockRequests";
 import BlockedAccount from "../pages/auth/BlockedAccount";
 import Quiz from "../pages/Quiz";
 import Quizzes from "../pages/Quizzes";
@@ -54,6 +55,10 @@ function AppRoutes() {
         <Route path="/notes/:noteId" element={<NoteDetails />} />
         <Route path="/notes/:noteId/quiz" element={<Quiz />} />
         <Route path="/admin/users" element={<AdminUsers />} />
+        <Route
+          path="/admin/unblock-requests"
+          element={<AdminUnblockRequests />}
+        />
       </Route>
 
       {/* Fallback route */}

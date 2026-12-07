@@ -5,7 +5,6 @@ import { toast } from "react-toastify";
 import { logout as clearAuth } from "../store/authSlice/authSlice";
 import { logout } from "../api/auth/authApi";
 import { deleteUser, getAllUsers, setUserBlocked } from "../api/admin/adminApi";
-import { getPendingUnblockRequests } from "../api/unblockRequestApi";
 import UserDetailsModal from "../components/UserDetailsModal";
 
 const AdminUsers = () => {
@@ -15,15 +14,12 @@ const AdminUsers = () => {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [actionId, setActionId] = useState(null);
-  const [requests, setRequests] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
 
   const loadUsers = async () => {
     try {
       const response = await getAllUsers();
       setUsers(response.users || []);
-      const requestResponse = await getPendingUnblockRequests();
-      setRequests(requestResponse.requests || []);
     } catch (error) {
       toast.error(error.response?.data?.message || "Unable to load users.");
     } finally {
@@ -101,6 +97,13 @@ const AdminUsers = () => {
                 <span className="mr-3 text-[#ffd0a6]">◎</span>
                 Users
               </div>
+              <Link
+                to="/admin/unblock-requests"
+                className="mt-2 block rounded px-3 py-3 text-sm font-bold text-[#c8dce6] transition hover:bg-[#1d4964] hover:text-white"
+              >
+                <span className="mr-3 text-[#ffd0a6]">◷</span>
+                Unblock requests
+              </Link>
             </div>
             <div className="mt-auto border-t border-[#29465a] pt-5">
               <p className="mb-1 truncate text-xs font-semibold text-white">
@@ -195,49 +198,6 @@ const AdminUsers = () => {
               )}
             </section>
 
-            {requests.length > 0 && (
-              <section className="mt-8 border border-[#f0c9a7] bg-[#fffaf4] p-5 shadow-[0_18px_45px_rgba(38,66,84,0.04)] sm:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#f0dfd0] pb-4">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#c66c35]">
-                      Needs review
-                    </p>
-                    <h2 className="mt-1 font-serif text-2xl text-[#12263a]">
-                      Unblock requests
-                    </h2>
-                  </div>
-                  <span className="text-xs font-bold text-[#c66c35]">
-                    {requests.length} pending
-                  </span>
-                </div>
-                <div className="divide-y divide-[#f0dfd0]">
-                  {requests.map((request) => (
-                    <article
-                      key={request.id}
-                      className="py-5 first:pt-4 last:pb-0"
-                    >
-                      <div className="flex flex-wrap justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-bold text-[#12263a]">
-                            {request.email}
-                          </p>
-                          <p className="mt-1 text-xs text-[#7892a1]">
-                            Submitted{" "}
-                            {new Date(request.createdAt).toLocaleString()}
-                          </p>
-                        </div>
-                        <span className="h-fit bg-[#f7e4d2] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#a75d2d]">
-                          Pending
-                        </span>
-                      </div>
-                      <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-[#557080]">
-                        {request.message}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            )}
           </div>
         </div>
       </main>
