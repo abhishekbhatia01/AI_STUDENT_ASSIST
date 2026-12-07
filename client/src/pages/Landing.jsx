@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import PublicNavbar from "../components/PublicNavbar";
 
 const features = [
   [
@@ -26,54 +27,11 @@ const Landing = () => {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f5f4ed] font-sans text-[#18221f]">
-      <nav
-        className="mx-auto flex h-[72px] w-[calc(100%-36px)] max-w-[1160px] items-center justify-between md:h-[88px] md:w-[calc(100%-64px)]"
-        aria-label="Main navigation"
-      >
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-[17px] font-bold tracking-[-.04em]"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#f4a248] text-white">
-            S/
-          </span>
-          <span>StudyZen</span>
-        </Link>
-        <div className="hidden gap-8 text-xs text-[#68736c] md:flex">
-          <a href="#how-it-works" className="hover:text-[#18221f]">
-            How it works
-          </a>
-          <a href="#features" className="hover:text-[#18221f]">
-            Features
-          </a>
-        </div>
-        <div className="flex items-center gap-3 text-xs font-bold md:gap-6">
-          {isAuthenticated ? (
-            <Link
-              to="/dashboard"
-              className="inline-flex items-center gap-3 rounded-[3px] bg-[#1b2925] px-3.5 py-3 text-white shadow-lg shadow-[#1b2925]/10 transition hover:-translate-y-0.5 hover:bg-[#2c403a]"
-            >
-              Open workspace <span>↗</span>
-            </Link>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                className="hidden hover:text-[#18221f] md:block"
-              >
-                Log in
-              </Link>
-              <Link
-                to="/signup"
-                className="inline-flex items-center gap-3 rounded-[3px] bg-[#1b2925] px-3.5 py-3 text-white shadow-lg shadow-[#1b2925]/10 transition hover:-translate-y-0.5 hover:bg-[#2c403a]"
-              >
-                Get started <span>↗</span>
-              </Link>
-            </>
-          )}
-        </div>
-      </nav>
+    <main
+      id="top"
+      className="min-h-screen overflow-hidden bg-[#f5f4ed] font-sans text-[#18221f]"
+    >
+      <PublicNavbar />
 
       <section className="mx-auto grid min-h-0 w-[calc(100%-36px)] max-w-[1160px] items-center gap-10 pt-16 md:min-h-[610px] md:w-[calc(100%-64px)] md:grid-cols-[.92fr_1.08fr] md:pt-0">
         <div>
@@ -241,22 +199,81 @@ const Landing = () => {
           )}
         </div>
       </section>
-      <footer className="mx-auto flex min-h-[120px] w-[calc(100%-36px)] max-w-[1160px] flex-wrap items-center justify-between gap-4 border-t border-[#d7dcd3] py-6 text-[10px] text-[#87908a] md:min-h-[100px] md:w-[calc(100%-64px)] md:py-0">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-[17px] font-bold tracking-[-.04em] text-[#18221f]"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#f4a248] text-white">
-            S/
-          </span>
-          <span>StudyZen</span>
-        </Link>
-        <span>Built for the next thing you&apos;ll understand.</span>
-        {!isAuthenticated && (
-          <Link to="/signup" className="font-bold text-[#304039]">
-            Get started ↗
-          </Link>
-        )}
+      <footer className="bg-[#1b2925] text-white">
+        <div className="mx-auto w-[calc(100%-36px)] max-w-[1160px] py-12 md:w-[calc(100%-64px)] md:py-16">
+          <div className="grid gap-10 md:grid-cols-[1.2fr_.7fr_1fr] md:gap-12">
+            <div>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 text-[17px] font-bold tracking-[-.04em]"
+              >
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#f4a248] text-sm text-white">
+                  S/
+                </span>
+                <span>StudyZen</span>
+              </Link>
+              <p className="mt-4 max-w-[290px] text-xs leading-6 text-white/65">
+                Make room for better thinking. Keep your learning clear,
+                curious, and entirely your own.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation">
+              <h2 className="text-[10px] font-bold uppercase tracking-[.15em] text-white/45">
+                Explore
+              </h2>
+              <ul className="mt-4 grid gap-3 text-xs text-white/75">
+                <li>
+                  <a className="transition hover:text-white" href="#features">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="transition hover:text-white"
+                    href="#how-it-works"
+                  >
+                    How it works
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <div className="rounded-sm border border-white/10 bg-white/[.04] p-5 md:p-6">
+              <p className="text-[10px] font-bold uppercase tracking-[.13em] text-[#f2b16d]">
+                Your next study session
+              </p>
+              <h2 className="mt-3 font-serif text-[25px] leading-tight tracking-[-.04em]">
+                A little more clarity goes a long way.
+              </h2>
+              <Link
+                to={isAuthenticated ? "/dashboard" : "/signup"}
+                className="mt-5 inline-flex items-center gap-3 rounded-[3px] bg-white px-4 py-3 text-xs font-bold text-[#18221f] transition hover:-translate-y-0.5 hover:bg-[#f2b16d]"
+              >
+                {isAuthenticated ? "Open your workspace" : "Get started"}
+                <span aria-hidden="true">↗</span>
+              </Link>
+              {!isAuthenticated && (
+                <p className="mt-3 text-[11px] text-white/55">
+                  Already with us?{" "}
+                  <Link
+                    to="/login"
+                    className="font-semibold text-white/85 underline underline-offset-2 transition hover:text-white"
+                  >
+                    Log in
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-5 text-[10px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} StudyZen. Made for curious minds.</span>
+            <a className="transition hover:text-white" href="#top">
+              Back to top ↑
+            </a>
+          </div>
+        </div>
       </footer>
     </main>
   );

@@ -5,6 +5,8 @@ import { logout as clearAuth } from "../store/authSlice/authSlice";
 import { logout } from "../api/auth/authApi";
 
 const navigation = [
+  { label: "About", path: "/about", icon: "i" },
+  { label: "FAQ", path: "/faq", icon: "?" },
   { label: "Dashboard", path: "/dashboard", icon: "⌂" },
   { label: "Generate notes", path: "/noteGenerate", icon: "✦" },
   { label: "Saved courses", path: "/saved-courses", icon: "⌁" },

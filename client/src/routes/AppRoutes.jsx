@@ -19,12 +19,18 @@ import QuizAttemptQuestions from "../pages/QuizAttemptQuestions";
 import Profile from "../pages/Profile";
 import InterviewPreparation from "../pages/InterviewPreparation";
 import InterviewQuestions from "../pages/InterviewQuestions";
+import About from "../pages/About";
+import Features from "../pages/Features";
+import FAQ from "../pages/FAQ";
 
 function AppRoutes() {
   return (
     <Routes>
       {/* Public routes */}
       <Route path="/" element={<Landing />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/features" element={<Features />} />
+      <Route path="/faq" element={<FAQ />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/verify-otp" element={<VerifyOTP />} />
       <Route element={<GuestRoute />}>
