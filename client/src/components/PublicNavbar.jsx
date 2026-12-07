@@ -16,7 +16,7 @@ const PublicNavbar = () => {
         <span className="grid h-7 w-7 place-items-center rounded-full bg-[#f4a248] text-white">
           S/
         </span>
-        <span>StudyZen</span>
+        <span>Abhishek</span>
       </Link>
       <div className="order-3 flex w-full items-center justify-center gap-5 text-[11px] md:order-none md:w-auto md:gap-8 md:text-xs">
         <NavLink
