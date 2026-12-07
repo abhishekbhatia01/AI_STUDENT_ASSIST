@@ -11,10 +11,10 @@ services:
     restart: unless-stopped
 
   frontend:
-  build: ./client
-  container_name: studyzen-client
-  ports:
-    - "3000:3000"
-  env_file:
-    - /etc/studyzen/frontend.env
-  restart: unless-stopped
+    build: ./client
+    container_name: studyzen-client
+    ports:
+      - "3000:3000"
+    env_file:
+       - /etc/studyzen/frontend.env
+    restart: unless-stopped
